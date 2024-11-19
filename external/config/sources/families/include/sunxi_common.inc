@@ -1,4 +1,5 @@
 ARCH=armhf
+ARCHITECTURE=arm
 PACKAGE_LIST_DESKTOP_FAMILY="fcitx fonts-wqy-zenhei"
 
 
@@ -17,8 +18,19 @@ family_tweaks_bsp()
 
 write_uboot_platform()
 {
-	dd if=/dev/zero of=$2 bs=1k count=1023 seek=1 status=noxfer > /dev/null 2>&1
-	dd if=$1/u-boot-sunxi-with-spl.bin of=$2 bs=1024 seek=8 status=noxfer > /dev/null 2>&1
+	if [[ -f $1/boot0_sdcard.fex ]]; then # legacy h616/h6 loader
+		dd if=$1/boot0_sdcard.fex of=$2 bs=8k seek=1 conv=fsync
+		dd if=$1/boot_package.fex of=$2 bs=8k seek=2050 conv=fsync || true
+	elif [[ -f $1/u-boot-with-dtb.bin ]]; then # legacy a64 loader
+		dd if=/dev/zero of=$2 bs=1k count=1023 seek=1 
+		dd if=$1/u-boot-with-dtb.bin of=$2 bs=1k seek=8 conv=fsync || true
+	elif [[ -f $1/u-boot-sunxi-with-spl.bin ]]; then
+		dd if=/dev/zero of=$2 bs=1k count=1023 seek=1 
+		dd if=$1/u-boot-sunxi-with-spl.bin of=$2 bs=1k seek=8 conv=fsync || true
+	else
+		[[ -f $1/sunxi-spl.bin ]] && dd if=$1/sunxi-spl.bin of=$2 bs=8k seek=1 conv=fsync
+		[[ -f $1/u-boot.itb ]] && dd if=$1/u-boot.itb of=$2 bs=8k seek=5 conv=fsync || true
+	fi
 }
 
 setup_write_uboot_platform()

@@ -116,6 +116,7 @@ fi
 
 if [[ -z $BOARD ]]; then
 
+	options+=("lubancat-t113"		"Allwinner T113 ")
 	options+=("lubancat-a1"			"Allwinner H618 ")
 	options+=("lubancat-a0"			"Allwinner H618 ")
 
@@ -291,7 +292,7 @@ if [[ $BUILD_OPT == kernel || $BUILD_OPT == all ]]; then
 	compile_kernel
 
 	display_alert "Kernel deb path" "${DEB_DIR}" "info"
-	display_alert "Kernel deb name" "${KERNEL_DEB}_${REVISION}_${ARCH}.deb" "info"
+	display_alert "Kernel deb name" "${KERNEL_DEB}_${REVISION}_${ARCHITECTURE}.deb" "info"
 
 fi
 
@@ -302,7 +303,7 @@ if [[ $BUILD_OPT == u-boot || $BUILD_OPT == all ]]; then
 	compile_uboot
 
 	display_alert "Target directory" "${DEB_DIR}/u-boot" "info"
-	display_alert "File name" "${UBOOT_DEB}_${REVISION}_${ARCH}.deb" "info"
+	display_alert "File name" "${UBOOT_DEB}_${REVISION}_${ARCHITECTURE}.deb" "info"
 
 fi
 

@@ -469,6 +469,11 @@ install_distribution_specific()
 			  renderer: $RENDERER
 			EOF
 
+			# 添加DNS
+			rm -rf $SDCARD/etc/resolv.conf
+			echo "nameserver 8.8.8.8" > $SDCARD/etc/resolv.conf
+			echo "nameserver 114.114.114.114" >> $SDCARD/etc/resolv.conf
+
 			# DNS fix
 			sed -i "s/#DNS=.*/DNS=8.8.8.8/g" "${SDCARD}"/etc/systemd/resolved.conf
 

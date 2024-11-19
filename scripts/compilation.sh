@@ -118,23 +118,23 @@ compile_kernel()
 	display_alert "Compiler kernel path" "$LINUX_DIR" "info"
 
 	# 应用选择的配置文件
-	# display_alert "Compiler kernel config" "make ARCH=$ARCH $LINUX_CONFIG" "info"
-	# eval CCACHE_BASEDIR="$(pwd)" 'make ARCH=$ARCH $LINUX_CONFIG'
+	# display_alert "Compiler kernel config" "make ARCH=$ARCHITECTURE $LINUX_CONFIG" "info"
+	# eval CCACHE_BASEDIR="$(pwd)" 'make ARCH=$ARCHITECTURE $LINUX_CONFIG'
 
 	display_alert "Copy kernel config" "$LINUX_CONFIG" "info"
-	cp -v arch/$ARCH/configs/$LINUX_CONFIG .config
+	cp -v arch/$ARCHITECTURE/configs/$LINUX_CONFIG .config
 	eval CCACHE_BASEDIR="$(pwd)" \
-		'make ARCH=$ARCH CROSS_COMPILE="$CCACHE $LINUX_COMPILER" olddefconfig'
+		'make ARCH=$ARCHITECTURE CROSS_COMPILE="$CCACHE $LINUX_COMPILER" olddefconfig'
 
 	# 编译内核
-	display_alert "Compiler kernel command" "make $CTHREADS ARCH=$ARCH CROSS_COMPILE=$CCACHE $LINUX_COMPILER $KERNEL_IMAGE_TYPE ${KERNEL_EXTRA_TARGETS:-modules dtbs}" "info"
+	display_alert "Compiler kernel command" "make $CTHREADS ARCH=$ARCHITECTURE CROSS_COMPILE=$CCACHE $LINUX_COMPILER $KERNEL_IMAGE_TYPE ${KERNEL_EXTRA_TARGETS:-modules dtbs}" "info"
 	eval CCACHE_BASEDIR="$(pwd)"  \
-		'make $CTHREADS ARCH=$ARCH CROSS_COMPILE="$CCACHE $LINUX_COMPILER" $KERNEL_IMAGE_TYPE ${KERNEL_EXTRA_TARGETS:-modules dtbs}'
+		'make $CTHREADS ARCH=$ARCHITECTURE CROSS_COMPILE="$CCACHE $LINUX_COMPILER" $KERNEL_IMAGE_TYPE ${KERNEL_EXTRA_TARGETS:-modules dtbs}'
 
 	# 编译内核deb包
-	display_alert "Compiler kernel deb" "make $CTHREADS ARCH=$ARCH bindeb-pkg LOCALVERSION='' KDEB_PKGVERSION=$REVISION CROSS_COMPILE=$CCACHE $LINUX_COMPILER"  "info"
+	display_alert "Compiler kernel deb" "make $CTHREADS ARCH=$ARCHITECTURE bindeb-pkg LOCALVERSION='' KDEB_PKGVERSION=$REVISION CROSS_COMPILE=$CCACHE $LINUX_COMPILER"  "info"
 	eval CCACHE_BASEDIR="$(pwd)" \
-		'make $CTHREADS ARCH=$ARCH bindeb-pkg \
+		'make $CTHREADS ARCH=$ARCHITECTURE bindeb-pkg \
 		LOCALVERSION="" KDEB_PKGVERSION=$REVISION CROSS_COMPILE="$CCACHE $LINUX_COMPILER" '
 
 	cd .. || exit

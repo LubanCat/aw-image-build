@@ -1,5 +1,6 @@
 enable_extension "sunxi-tools"
 ARCH=arm64
+ARCHITECTURE=arm64
 PACKAGE_LIST_DESKTOP_FAMILY="fcitx fonts-wqy-zenhei"
 
 family_tweaks()
